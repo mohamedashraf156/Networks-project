@@ -13,12 +13,14 @@
 
 ## 👥 Team WE CHAT
 
-| Member | Tutorial | Responsibility |
-|---|---|---|
-| **Mohamed** | T-6 | Server core, reliability (no loss / no duplicates / offline sync), registration & storage |
-| **Maryam** | T-6 | Protocol A (JSON over HTTP), performance evaluation |
-| **Nada** | T-33 | Protocol B (our LCP over WebSocket), chat screen, group chat |
-| **Mariam** | T-33 | Design, live metrics dashboard, live network pop-ups, report layout |
+| Member | Tutorial | Role | Files they own & commit | Rubric items they lead ★ | Report section | Their commits (in order) |
+|---|---|---|---|---|---|---|
+| **Mohamed** | T-6 | Server core · reliability · storage | `server/src/chat/core/ChatStore.java`<br>`client/js/core.js`<br>`server/src/chat/util/Json.java`<br>`server/src/chat/Main.java`<br>`server/src/chat/core/Message.java`<br>`server/src/chat/ChatServer.java`<br>`README.md` · `run.bat` · `run.sh` · `.gitignore` | ★ **Registration & storage (3 checks)**<br>No message loss<br>No message duplication<br>Instant sync after offline | §1 Architecture<br>§2 Network & transport<br>§4 Registration & storage | 1 · README, run scripts<br>2 · Message + Json<br>3 · ChatStore + storage<br>4 · Main, ChatServer<br>5 · core.js |
+| **Maryam** | T-6 | Protocol A · performance | `server/src/chat/perf/LoadTest.java`<br>`server/src/chat/protocols/http/HttpApi.java`<br>`client/js/protocol-http.js` | ★ **Protocol A · JSON over HTTP**<br>Message encapsulation (special characters)<br>Performance evaluation · 3 metrics | §3 Protocol A<br>§5 Performance | 1 · HttpApi send + poll<br>2 · protocol-http.js<br>3 · latency test<br>4 · scalability + storage tests |
+| **Nada** | T-33 | Protocol B · chat UI · groups | `server/src/chat/protocols/lcp/WsServer.java`<br>`client/js/ui.js`<br>`server/src/chat/protocols/lcp/TextProtocol.java`<br>`client/js/protocol-lcp.js` | ★ **Group chat (3 checks)**<br>★ **Protocol B · our LCP over WebSocket**<br>How A and B differ<br>Closed sockets · simultaneous clients | §3 Protocol B + A vs B<br>§4 Group chat | 1 · TextProtocol (LCP)<br>2 · WsServer handshake<br>3 · LCP commands + heartbeat<br>4 · protocol-lcp.js<br>5 · ui.js + groups |
+| **Mariam** | T-33 | Design · live metrics | `client/style.css`<br>`server/src/chat/metrics/Metrics.java`<br>`client/dashboard.html`<br>`client/index.html`<br>`client/js/toast.js` · `client/img/` | ★ **Real-time metrics dashboard**<br>Live network pop-ups<br>All clients connect<br>Responsive UI · distinct chat logs<br>Bi-directional exchange (the circle) | Final PDF layout<br>3 pages · 11 pt · bullets | 1 · Metrics counters<br>2 · dashboard.html<br>3 · index.html + branding<br>4 · style.css + toast.js<br>5 · illustration, final PDF |
+
+★ = the main rubric items each member leads in the demo and oral defense
 
 
 
