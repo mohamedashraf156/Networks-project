@@ -44,17 +44,16 @@
 | `server/src/chat/perf/LoadTest.java` | Measures the three performance metrics in the report (latency of A vs B, group delivery to 2–50 members, and the cost of saving to disk) using scripted test clients. |
 
 
-### Nada's files
+### Nada's files explained
 
 | File | What it does |
 |---|---|
 | `server/src/chat/protocols/lcp/WsServer.java` | Protocol B on the server: opens the TCP socket, does the WebSocket handshake and framing by hand, gives each phone its own thread, and drops a phone that stays silent for 10 s. |
-| `server/src/chat/protocols/lcp/TextProtocol.java` | Defines our own LCP/1 line format (`VERB|field|field`) and percent-encodes every field, so a `|` or a new line inside a message can never break it. |
+| `server/src/chat/protocols/lcp/TextProtocol.java` | Defines our own LCP/1 line format (`VERB\|field\|field`) and percent-encodes every field, so a `\|` or a new line inside a message can never break it. |
 | `client/js/protocol-lcp.js` | Protocol B on the phone: connects, logs in with `AUTH` and its last `seq`, receives pushed messages, sends a `PING` every 4 s, and reconnects automatically. |
 | `client/js/ui.js` | Everything the user sees and taps: log-in, the contact list, creating groups, drawing each chat, and the message box. |
 
-
-### Mariam's files
+### Mariam's files explained
 
 | File | What it does |
 |---|---|
