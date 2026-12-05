@@ -11,7 +11,7 @@
 
 ---
 
-## 👥 Team WE CHAT
+## OUR WORK SPLIT
 
 | Member | Tutorial | Role | Files they own & commit | Rubric items they lead ★ | Report section | Their commits (in order) |
 |---|---|---|---|---|---|---|
