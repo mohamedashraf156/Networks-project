@@ -6,10 +6,6 @@
 
 **CSEN 503 — Introduction to Communication Networks · German University in Cairo · Winter 2026**
 
-![Java](https://img.shields.io/badge/Server-Java%2017+-1f2a44?style=for-the-badge&logo=openjdk&logoColor=white)
-![JavaScript](https://img.shields.io/badge/Client-JavaScript-2e9e6b?style=for-the-badge&logo=javascript&logoColor=white)
-![Dependencies](https://img.shields.io/badge/Libraries-none-8fd9b4?style=for-the-badge)
-![Protocols](https://img.shields.io/badge/Protocols-JSON%2FHTTP%20%C2%B7%20LCP%2FWebSocket-2d3d63?style=for-the-badge)
 
 </div>
 
