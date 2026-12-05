@@ -20,7 +20,6 @@
 | **Nada** | T-33 | Protocol B (our LCP over WebSocket), chat screen, group chat |
 | **Mariam** | T-33 | Design, live metrics dashboard, live network pop-ups, report layout |
 
-<p align="center"><img src="docs/img/team-work-split.png" alt="Team work split: files, rubric items and commits per member" width="900"></p>
 
 
 ---
