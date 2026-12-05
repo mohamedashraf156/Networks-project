@@ -22,7 +22,6 @@
 
 <p align="center"><img src="docs/img/team-work-split.png" alt="Team work split: files, rubric items and commits per member" width="900"></p>
 
-📄 **Design report:** [`docs/REPORT.pdf`](docs/REPORT.pdf)
 
 ---
 
@@ -30,7 +29,7 @@
 
 One laptop runs a **Java** server. Every phone on the same Wi-Fi opens a **JavaScript** web app in its browser (nothing to install) and chats in real time: privately or in groups, on either of two application-layer protocols.
 
-Screenshots of every part (login, both protocols, the live pop-ups, group chat, offline sync and the metrics dashboard) are in the [design report](docs/REPORT.pdf).
+
 
 ---
 
