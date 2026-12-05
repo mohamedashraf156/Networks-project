@@ -20,7 +20,7 @@
 | **Nada** | T-33 | Protocol B (LCP over WebSocket), chat screen, group chat | `WsServer.java` · `TextProtocol.java` · `protocol-lcp.js` · `ui.js` |
 | **Mariam** | T-33 | Design, live metrics dashboard, network pop-ups | `Metrics.java` · `dashboard.html` · `index.html` · `style.css` · `toast.js` |
 
-### Mohamed's files
+### Mohamed's files explained
 
 | File | What it does |
 |---|---|
