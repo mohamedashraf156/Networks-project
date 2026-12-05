@@ -22,6 +22,20 @@
 
 ★ = the main rubric items each member leads in the demo and oral defense
 
+### Mohamed's files
+
+| File | What it does |
+|---|---|
+| `server/src/chat/Main.java` | Starts the server on ports 8080 and 8081 and prints the laptop's Wi-Fi addresses for the phones to open. |
+| `server/src/chat/ChatServer.java` | Connects the message store, the live metrics and both protocols so they all share the same data. |
+| `server/src/chat/core/ChatStore.java` | Keeps every user, group and message, gives each message its number (`seq`), ignores duplicate retries, and saves everything to disk so nothing is lost on restart. |
+| `server/src/chat/core/Message.java` | Describes one chat message (seq, id, sender, recipient, time, text) and how to write it as JSON (protocol A) or as an LCP line (protocol B). |
+| `server/src/chat/util/Json.java` | A small JSON reader and writer that safely escapes quotes, backslashes and new lines, so the project needs no external library. |
+| `client/js/core.js` | The phone's reliability layer: it keeps unsent messages in an outbox until the server confirms them, ignores messages already shown, and reconnects automatically. |
+| `run.bat` / `run.sh` | Compile and start the server with one double-click (Windows) or one command (macOS / Linux). |
+| `.gitignore` | Keeps the compiled files (`out/`) and the saved chats (`data/`) out of the repository. |
+| `README.md` | This page: what the project is, how to run it, and how the work is split. |
+
 
 
 ---
