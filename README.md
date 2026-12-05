@@ -14,8 +14,6 @@ Nada Hesham      T-33
 
 
 Mariam el gazzaz T-33
-<img width="1049" height="741" alt="image" src="https://github.com/user-attachments/assets/f0c74656-d7ce-428b-aa96-bc9fa899011e" />
-
 
 <img width="500" height="500" alt="image" src="https://github.com/user-attachments/assets/f0c74656-d7ce-428b-aa96-bc9fa899011e" />
 
