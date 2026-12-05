@@ -35,7 +35,36 @@
 | `README.md` | This page: what the project is, how to run it, and how the work is split. |
 
 
+### Maryam's files explained
 
+| File | What it does |
+|---|---|
+| `server/src/chat/protocols/http/HttpApi.java` | Protocol A on the server: receives messages with `POST /api/send`, delivers them through long-polling `GET /api/poll` (held open up to 6 s), and also handles register, log-in, groups and the web page. |
+| `client/js/protocol-http.js` | Protocol A on the phone: keeps asking the server for "everything after my last message", sends messages with POST, and reconnects by itself after the network drops. |
+| `server/src/chat/perf/LoadTest.java` | Measures the three performance metrics in the report (latency of A vs B, group delivery to 2–50 members, and the cost of saving to disk) using scripted test clients. |
+
+
+### Nada's files
+
+| File | What it does |
+|---|---|
+| `server/src/chat/protocols/lcp/WsServer.java` | Protocol B on the server: opens the TCP socket, does the WebSocket handshake and framing by hand, gives each phone its own thread, and drops a phone that stays silent for 10 s. |
+| `server/src/chat/protocols/lcp/TextProtocol.java` | Defines our own LCP/1 line format (`VERB|field|field`) and percent-encodes every field, so a `|` or a new line inside a message can never break it. |
+| `client/js/protocol-lcp.js` | Protocol B on the phone: connects, logs in with `AUTH` and its last `seq`, receives pushed messages, sends a `PING` every 4 s, and reconnects automatically. |
+| `client/js/ui.js` | Everything the user sees and taps: log-in, the contact list, creating groups, drawing each chat, and the message box. |
+
+
+### Mariam's files
+
+| File | What it does |
+|---|---|
+| `server/src/chat/metrics/Metrics.java` | Counts connections, messages and bytes, works out the per-second rates, and tracks which phones are connected on which protocol. |
+| `client/dashboard.html` | The live metrics page on the laptop, which refreshes every second from the server's `/metrics`. |
+| `client/index.html` | The app's screens (log-in, chat list, chat, new-group dialog), including the multi-line message box. |
+| `client/style.css` | The look of the app: cream, navy and green colours, phone and laptop layouts, and the animations. |
+| `client/js/toast.js` | The live network pop-ups in the corner: TCP handshake, delivered with round-trip time, message received, and connection lost. |
+| `client/img/` | The GUC logos and the illustration behind the log-in screen. |
+| `docs/REPORT.pdf` | The 3-page design report, with screenshots of every part. |
 ---
 
 ## ✨ What it does
