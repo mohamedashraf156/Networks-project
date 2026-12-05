@@ -28,9 +28,6 @@ git clone https://github.com/mohamedashraf156/Networks-project.git
 One laptop runs a **Java** server; every phone on the same Wi-Fi opens a **JavaScript** web app (HTML/CSS/JS) and chats in real time.
 Server: Java (JDK 17 or newer). Client: plain JavaScript in the browser. **No external libraries, no build tool**; phones need no install.
 
-- Design report: [`docs/REPORT.md`](docs/REPORT.md) / [`docs/REPORT.pdf`](docs/REPORT.pdf)
-- Team: Mohamed, Maryam, Nada, Mariam
-
 ## Features
 
 | Requirement | Where |
