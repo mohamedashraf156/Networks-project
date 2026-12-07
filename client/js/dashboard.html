@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WE CHAT · server metrics</title>
+  <style>
+    /* Cream, navy and green, matching the chat app. */
+    :root { --cream: #fbf8f0; --line: #e6dcc6; --navy: #1f2a44; --green: #2e9e6b; --mint: #8fd9b4; --muted: #7b7565;
+            --mono: "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace; }
+    body { font: 15px/1.4 system-ui, sans-serif; margin: 0; padding: 22px; color: var(--navy); min-height: 100vh; box-sizing: border-box;
+           background: radial-gradient(40% 40% at 10% 0%, rgba(46,158,107,.14), transparent 70%), radial-gradient(40% 40% at 100% 100%, rgba(31,42,68,.08), transparent 70%), #f7f2e5; }
+    body::after { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+      background-image: radial-gradient(rgba(31,42,68,.10) 1.2px, transparent 1.4px); background-size: 26px 26px; }
+    h1 { margin: 0 0 4px; font: 800 28px system-ui, sans-serif; letter-spacing: 1px; }
+    h1 span { font-weight: 400; font-size: 20px; color: var(--muted); }
+    h3 { font: 700 12px var(--mono); letter-spacing: 2px; text-transform: uppercase; margin: 24px 0 10px; color: var(--green); }
+    .muted { color: var(--muted); font: 11px var(--mono); letter-spacing: 2px; text-transform: uppercase; }
+    .muted::before { content: "● "; color: var(--green); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 14px; margin: 18px 0; }
+    .tile { border-radius: 16px; padding: 16px; background: #fff; border: 1px solid var(--line); border-top: 4px solid var(--green);
+            box-shadow: 0 6px 18px rgba(31,42,68,.07); transition: transform .25s, box-shadow .25s; }
+    .tile:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(31,42,68,.12); }
+    .tile:nth-child(-n+3) { background: var(--navy); color: var(--cream); border-color: var(--navy); border-top-color: var(--mint); }
+    .tile:nth-child(-n+3) .l { color: #b9c2d8; }
+    .tile .n { font: 700 30px var(--mono); font-variant-numeric: tabular-nums; }
+    .tile .l { color: var(--muted); font-size: 12px; }
+    table { width: 100%; border-collapse: collapse; border-radius: 16px; overflow: hidden; background: #fff; border: 1px solid var(--line); box-shadow: 0 6px 18px rgba(31,42,68,.07); }
+    th, td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--line); }
+    td { font-family: var(--mono); font-size: 13px; }
+    th { background: var(--navy); color: var(--mint); font: 700 11px var(--mono); letter-spacing: 1.5px; text-transform: uppercase; }
+  </style>
+</head>
+<body>
+  <h1>WE CHAT <span>· Server metrics</span></h1>
+  <div class="muted" id="sub">connecting…</div>
+  <div class="grid" id="tiles"></div>
+  <h3>Connected clients</h3>
+  <table><thead><tr><th>User</th><th>Protocol</th><th>Remote address</th></tr></thead><tbody id="clients"></tbody></table>
+
+<script>
+// Asks the server for /metrics once per second and redraws the page.
+const TILES = [
+  ['activeConnections', 'Active connections'],
+  ['wsConnections', 'WebSocket clients'],
+  ['httpClients', 'HTTP long-poll clients'],
+  ['msgsPerSec', 'Messages / second'],
+  ['messagesTotal', 'Messages this run'],
+  ['messagesWs', '… via LCP/WebSocket'],
+  ['messagesHttp', '… via JSON/HTTP'],
+  ['duplicatesIgnored', 'Duplicates ignored'],
+  ['bytesInPerSec', 'Bytes in / second'],
+  ['bytesOutPerSec', 'Bytes out / second'],
+  ['bytesIn', 'Bytes in (total)'],
+  ['bytesOut', 'Bytes out (total)'],
+  ['wsOpened', 'Sockets opened'],
+  ['wsClosed', 'Sockets closed'],
+  ['storedMessages', 'Messages stored'],
+  ['registeredUsers', 'Registered users'],
+];
+async function tick() {
+  try {
+    const m = await (await fetch('/metrics')).json();
+    document.getElementById('sub').textContent = 'Uptime ' + m.uptimeSec + ' s - refreshed every second';
+    document.getElementById('tiles').innerHTML = TILES.map(([k, label]) =>
+      `<div class="tile"><div class="n">${m[k].toLocaleString()}</div><div class="l">${label}</div></div>`).join('');
+    const body = document.getElementById('clients'); body.innerHTML = '';
+    for (const c of m.clients) {
+      const tr = document.createElement('tr');
+      for (const part of c.split(' | ').concat('', '').slice(0, 3)) {
+        const td = document.createElement('td'); td.textContent = part || '-'; tr.append(td);
+      }
+      body.append(tr);
+    }
+  } catch (e) {
+    document.getElementById('sub').textContent = 'Server unreachable';
+  }
+}
+tick(); setInterval(tick, 1000);
+</script>
+</body>
+</html>
