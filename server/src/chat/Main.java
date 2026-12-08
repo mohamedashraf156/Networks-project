@@ -6,6 +6,14 @@ import java.net.NetworkInterface;
 import java.nio.file.Path;
 import java.util.Collections;
 
+/**
+ * Entry point.
+ *
+ *   java -cp out chat.Main [httpPort] [wsPort] [--no-persist]
+ *
+ * Defaults: HTTP on 8080 (web page + protocol A), WebSocket on 8081 (protocol B).
+ */
+
 public class Main {
     public static void main(String[] args) throws Exception {
         int httpPort = 8080, wsPort = 8081;
