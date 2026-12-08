@@ -55,7 +55,7 @@ function saveOutbox() {
 function queueMessage(to, text) {
   const item = { id: newId(), to, text, ts: Date.now(), tried: 0 };
   S.outbox.push(item); saveOutbox(); render();
-  if (S.online) transmit(item);
+  if (S.online && (S.proto === 'ws' || S.outbox.length === 1)) transmit(item);   // HTTP: only if nothing is waiting
 }
 
 function transmit(item) {
@@ -64,10 +64,22 @@ function transmit(item) {
   if (S.proto === 'ws') lcpSend(item); else httpSend(item);
 }
 
-/** Sends everything still waiting. force = ignore the 3-second retry spacing (used right after reconnecting). */
+/*
+ * Keeping the order:
+ *  - Protocol B: everything travels down ONE TCP connection, which keeps the order, so we send all at once.
+ *  - Protocol A: every message is its own HTTP request, and parallel requests can overtake each other.
+ *    So we send ONE at a time ("stop-and-wait"): the next message leaves as soon as the previous one is ACKed.
+ */
+/** Sends what is waiting. force = ignore the 3-second retry spacing (used right after reconnecting). */
 function flushOutbox(force) {
-  for (const item of S.outbox)
+  const waiting = S.proto === 'ws' ? S.outbox : S.outbox.slice(0, 1);
+  for (const item of waiting)
     if (force || Date.now() - item.tried > 3000) transmit(item);
+}
+
+/** Protocol A: the previous message is done, so send the next one in line. */
+function sendNext() {
+  if (S.proto === 'http' && S.online && S.outbox.length) transmit(S.outbox[0]);
 }
 
 /** The server stored our message (or it came back to us as a MSG). seq is optional. */
