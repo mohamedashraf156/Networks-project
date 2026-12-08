@@ -3,5 +3,5 @@
 # -sourcepath lets javac find every class Main and LoadTest need, in all sub-folders.
 cd "$(dirname "$0")" || exit 1
 mkdir -p out
-javac -d out -sourcepath server/src server/src/chat/Main.java server/src/chat/perf/LoadTest.java || exit 1
+javac -d out -sourcepath server/src server/src/chat/Main.java || exit 1
 java -cp out chat.Main "$@"
