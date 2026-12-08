@@ -131,6 +131,7 @@ function startTransport() {
 function stopTransport() {
   S.gen++;                                       // makes every callback of the old connection a no-op
   lcpStop(); httpStop();
+  S.online = false;                              // closed on purpose: no "Connection lost" pop-up
   setOnline(false);
 }
 
