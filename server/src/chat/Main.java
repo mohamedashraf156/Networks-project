@@ -34,6 +34,7 @@ public class Main {
 
         System.out.println("Chat server is running (persistence " + (persist ? "ON" : "OFF") + ").");
         System.out.println("Open one of these on every phone connected to the same Wi-Fi:");
+ // List this laptop's IPv4 addresses so the team knows what to type on the phones.
         for (NetworkInterface nic : Collections.list(NetworkInterface.getNetworkInterfaces())) {
             if (!nic.isUp() || nic.isLoopback()) continue;
             for (InetAddress addr : Collections.list(nic.getInetAddresses())) {
