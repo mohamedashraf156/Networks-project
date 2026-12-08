@@ -122,6 +122,9 @@ function setOnline(on) {
 // ---------------------------------------------------------------- starting / stopping a protocol
 function startTransport() {
   const gen = ++S.gen;
+   if (S.lastProto && S.lastProto !== S.proto)    // the user picked the other protocol in the drop-down
+    comms.show('sync', 'Switched protocol', S.proto === 'ws' ? 'Now on B: LCP over WebSocket' : 'Now on A: JSON over HTTP');
+  S.lastProto = S.proto;
   if (S.proto === 'ws') lcpStart(gen); else httpStart(gen);
 }
 
