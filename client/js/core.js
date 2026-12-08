@@ -100,7 +100,8 @@ function onAck(id, seq) {
 /** The server refused the message (e.g. unknown user): stop retrying. */
 function onReject(id, reason) {
   dropFromOutbox(id);
-  alert('Message not sent: ' + reason);
+  sendNext();
+  alert('Message not sent: ' + reason);  
 }
 
 function dropFromOutbox(id) {
