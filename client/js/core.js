@@ -94,6 +94,7 @@ function onAck(id, seq) {
     $('rtt').textContent = `Send→ack: last ${S.rtts.at(-1).toFixed(1)} ms, avg ${avg.toFixed(1)} ms`;
   }
   dropFromOutbox(id);
+  sendNext();
 }
 
 /** The server refused the message (e.g. unknown user): stop retrying. */
