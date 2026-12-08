@@ -1,6 +1,6 @@
 @echo off
 rem Compiles the server into out\ and starts it. Extra arguments go to chat.Main.
-rem -sourcepath lets javac find every class Main and LoadTest need, in all sub-folders.
+rem -sourcepath lets javac find every class Main needs, in all sub-folders.
 cd /d "%~dp0"
 if not exist out mkdir out
 javac -d out -sourcepath server\src server\src\chat\Main.java
