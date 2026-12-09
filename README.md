@@ -15,8 +15,8 @@
 
 | Member | ID | Tutorial | Role | Files |
 |---|---|---|---|---|
-| **Mohamed** | 64-1136 | T-6 | Server core, reliability, registration & storage | `ChatStore.java` · `Message.java` · `Json.java` · `Main.java` · `ChatServer.java` · `core.js` |
-| **Maryam** | 64-6808 | T-6 | Protocol A (JSON over HTTP), performance tests | `HttpApi.java` · `protocol-http.js` · `LoadTest.java` |
+| **Mohamed** | 64-1136 | T-6 | Server core, reliability, registration & storage | `ChatStore.java` · `Message.java` · `Main.java` · `ChatServer.java` · `core.js` |
+| **Maryam** | 64-6808 | T-6 | Protocol A (JSON over HTTP), JSON helper, performance tests | `HttpApi.java` · `protocol-http.js` · `Json.java` · `LoadTest.java` |
 | **Nada** | 64-1505 | T-33 | Protocol B (LCP over WebSocket), chat screen, group chat | `WsServer.java` · `TextProtocol.java` · `protocol-lcp.js` · `ui.js` |
 | **Mariam** | 64-17857 | T-33 | Design, live metrics dashboard, network pop-ups | `Metrics.java` · `dashboard.html` · `index.html` · `style.css` · `toast.js` |
 ### Mohamed's files explained
@@ -27,12 +27,10 @@
 | `server/src/chat/ChatServer.java` | Connects the message store, the live metrics and both protocols so they all share the same data. |
 | `server/src/chat/core/ChatStore.java` | Keeps every user, group and message, gives each message its number (`seq`), ignores duplicate retries, and saves everything to disk so nothing is lost on restart. |
 | `server/src/chat/core/Message.java` | Describes one chat message (seq, id, sender, recipient, time, text) and how to write it as JSON (protocol A) or as an LCP line (protocol B). |
-| `server/src/chat/util/Json.java` | A small JSON reader and writer that safely escapes quotes, backslashes and new lines, so the project needs no external library. |
-| `client/js/core.js` | The phone's reliability layer: it keeps unsent messages in an outbox until the server confirms them, ignores messages already shown, and reconnects automatically. |
+| `client/js/core.js` | The phone's reliability layer: it keeps unsent messages in an outbox until the server confirms them, ignores messages already shown, sends them in order, and reconnects automatically. |
 | `run.bat` / `run.sh` | Compile and start the server with one double-click (Windows) or one command (macOS / Linux). |
 | `.gitignore` | Keeps the compiled files (`out/`) and the saved chats (`data/`) out of the repository. |
 | `README.md` | This page: what the project is, how to run it, and how the work is split. |
-
 
 ### Maryam's files explained
 
@@ -40,8 +38,8 @@
 |---|---|
 | `server/src/chat/protocols/http/HttpApi.java` | Protocol A on the server: receives messages with `POST /api/send`, delivers them through long-polling `GET /api/poll` (held open up to 6 s), and also handles register, log-in, groups and the web page. |
 | `client/js/protocol-http.js` | Protocol A on the phone: keeps asking the server for "everything after my last message", sends messages with POST, and reconnects by itself after the network drops. |
+| `server/src/chat/util/Json.java` | A small JSON reader and writer that safely escapes quotes, backslashes and new lines, so the project needs no external library. |
 | `server/src/chat/perf/LoadTest.java` | Measures the three performance metrics in the report (latency of A vs B, group delivery to 2–50 members, and the cost of saving to disk) using scripted test clients. |
-
 
 ### Nada's files explained
 
