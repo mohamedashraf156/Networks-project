@@ -1,0 +1,312 @@
+/*
+ * WE CHAT (LAN Chat) - "Cream, Navy & Green" theme.
+ * Bright and friendly: cream backgrounds, navy for structure and text, green for action
+ * and "it worked". The login shows an illustration of the project (img/bg-*.jpg).
+ * Mobile-first: one pane on phones, two on laptops.
+ *
+ * Sections: 1 colours · 2 base · 3 background · 4 controls · 5 login · 6 app shell · 7 chat list
+ *           8 messages · 9 message box · 10 group dialog · 11 live-comms pop-ups · 12 animations · 13 wide screens
+ */
+
+/* ---------- 1. colours (change the theme here) ---------- */
+:root {
+  --cream: #fbf8f0;               /* page background */
+  --cream-2: #f3ecdc;             /* panels, hover */
+  --cream-3: #e9dfc8;             /* borders on cream */
+  --white: #ffffff;
+  --navy: #1f2a44;                /* text and top bars */
+  --navy-2: #2d3d63;
+  --green: #2e9e6b;               /* buttons, your messages, success */
+  --green-dark: #23845a;
+  --green-soft: #dcf2e6;          /* selected chat */
+  --mint: #8fd9b4;
+  --muted: #7b7565;               /* secondary text */
+  --alert: #3b6fb6;               /* errors, connection lost (blue, no pink) */
+  --line: #e6dcc6;
+  --shadow: 0 10px 28px rgba(31, 42, 68, .10), 0 2px 6px rgba(31, 42, 68, .06);
+  --ease: cubic-bezier(.22, .8, .24, 1);
+  --mono: "JetBrains Mono", "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+}
+
+/* ---------- 2. base ---------- */
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  font: 16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--navy); background: var(--cream);
+  overflow: hidden; -webkit-font-smoothing: antialiased;
+}
+[hidden] { display: none !important; }
+.muted { color: var(--muted); font-size: 13px; }
+.error { color: var(--alert); font-size: 14px; min-height: 18px; margin: 4px 0; }
+::selection { background: var(--mint); }
+* { scrollbar-width: thin; scrollbar-color: var(--cream-3) transparent; }
+
+/* ---------- 3. background behind the chat: soft green / navy light + dot grid ---------- */
+body::before {
+  content: ""; position: fixed; inset: -20%; z-index: -2; pointer-events: none;
+  background:
+    radial-gradient(36% 32% at 18% 20%, rgba(46, 158, 107, .13), transparent 70%),
+    radial-gradient(38% 34% at 86% 82%, rgba(31, 42, 68, .09), transparent 70%),
+    radial-gradient(28% 26% at 84% 16%, rgba(143, 217, 180, .22), transparent 70%),
+    linear-gradient(160deg, #fdfbf5, #f4eddc);
+  animation: drift 34s ease-in-out infinite alternate;
+}
+body::after {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background-image: radial-gradient(rgba(31, 42, 68, .10) 1.2px, transparent 1.4px);
+  background-size: 26px 26px;
+}
+
+/* ---------- 4. controls ---------- */
+input, select, button, textarea { font: inherit; color: inherit; }
+input, select {
+  width: 100%; padding: 12px 14px; border-radius: 12px; outline: none;
+  border: 1.5px solid var(--line); background: var(--white); color: var(--navy);
+  transition: border-color .2s, box-shadow .2s;
+}
+input::placeholder, textarea::placeholder { color: #a39c89; }
+input:focus, select:focus, #text:focus { border-color: var(--green); box-shadow: 0 0 0 4px rgba(46, 158, 107, .16); }
+button {
+  position: relative; overflow: hidden; cursor: pointer;
+  padding: 12px 16px; border: 0; border-radius: 12px;
+  background: var(--green); color: #fff; font-weight: 700; letter-spacing: .3px;
+  box-shadow: 0 6px 16px rgba(46, 158, 107, .30);
+  transition: background .2s, transform .15s var(--ease), box-shadow .2s, opacity .2s;
+}
+button::after {                   /* light sweep on hover */
+  content: ""; position: absolute; inset: 0; transform: translateX(-120%);
+  background: linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, .35) 50%, transparent 65%);
+  transition: transform .7s var(--ease);
+}
+button:hover { background: var(--green-dark); box-shadow: 0 8px 20px rgba(46, 158, 107, .38); }
+button:hover::after { transform: translateX(120%); }
+button:active { transform: scale(.97); }
+button:disabled { opacity: .45; box-shadow: none; cursor: default; }
+button.secondary { background: transparent; color: var(--navy); border: 1.5px solid var(--navy); box-shadow: none; }
+button.secondary:hover { background: var(--navy); color: var(--cream); }
+button.link { background: none; box-shadow: none; color: var(--green); padding: 6px 8px; }
+button.link::after { display: none; }
+button.link:hover { background: none; color: var(--green-dark); box-shadow: none; }
+a { color: var(--green); text-decoration: none; font-weight: 700; }
+a:hover { color: var(--green-dark); }
+
+/* ---------- 5. login: the project illustration behind a cream card ---------- */
+#login {
+  position: relative; height: 100%; padding: 16px; overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--cream) url("img/bg-phone.jpg") center / cover no-repeat;
+}
+@media (min-aspect-ratio: 1/1) { #login { background-image: url("img/bg-wide.jpg"); } }
+.card {
+  position: relative; width: 100%; max-width: 350px; padding: 26px 24px 22px;
+  display: flex; flex-direction: column; gap: 11px;
+  background: rgba(255, 255, 255, .90); border: 1px solid var(--line); border-radius: 22px;
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  box-shadow: 0 24px 50px rgba(31, 42, 68, .18);
+}
+.card h1, .card h2 { margin: 0; }
+#login .card { animation: rise .7s var(--ease) both; border-top: 5px solid var(--green); }
+#login .card > * { animation: fadeUp .55s var(--ease) both; }     /* items appear one after another */
+#login .card > :nth-child(2) { animation-delay: .07s; }
+#login .card > :nth-child(3) { animation-delay: .12s; }
+#login .card > :nth-child(4) { animation-delay: .17s; }
+#login .card > :nth-child(5) { animation-delay: .22s; }
+#login .card > :nth-child(6) { animation-delay: .27s; }
+#login .card > :nth-child(7) { animation-delay: .32s; }
+#login .card > :nth-child(8) { animation-delay: .37s; }
+#login .card > :nth-child(9) { animation-delay: .42s; }
+.login-logo { width: 140px; max-width: 60%; display: block; margin: 0 auto 2px; }
+.brand { text-align: center; font-size: 38px; font-weight: 800; letter-spacing: 2px; line-height: 1.05; color: var(--navy); }
+.brand::after {                   /* small green underline */
+  content: ""; display: block; width: 46px; height: 4px; border-radius: 2px; margin: 8px auto 0; background: var(--green);
+}
+.tagline { text-align: center; color: var(--navy-2); font-size: 14px; }
+.brand-sub {
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  color: var(--green); font: 700 11px var(--mono); letter-spacing: 4px; text-transform: uppercase;
+}
+.brand-sub::before, .brand-sub::after { content: ""; width: 24px; height: 1.5px; background: var(--mint); }
+#login .muted { text-align: center; margin: -4px 0 4px; font: 10px var(--mono); letter-spacing: 2px; text-transform: uppercase; }
+
+/* ---------- 6. app shell ---------- */
+#app { height: 100%; display: flex; }
+#side, #chat { height: 100%; display: flex; flex-direction: column; }
+#side { width: 100%; background: rgba(255, 255, 255, .78); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+#chat { width: 100%; display: none; }
+body.in-chat #side { display: none; }
+body.in-chat #chat { display: flex; animation: slideIn .35s var(--ease) both; }  /* phone: chat slides in */
+body:not(.in-chat) #side { animation: slideBack .35s var(--ease) both; }        /* phone: list slides back */
+
+#side header, #chat header {      /* navy top bars with a green line */
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 14px 16px; position: relative; background: var(--navy); color: var(--cream);
+}
+#side header::after, #chat header::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px;
+  background: linear-gradient(90deg, var(--green), var(--mint), var(--green));
+  background-size: 200% 100%; animation: shimmer 6s linear infinite;
+}
+#chat header { justify-content: flex-start; }
+#chat header .muted { color: #b9c2d8; font: 11px var(--mono); letter-spacing: 1px; }
+#side header button.link, #chat header button.link { color: var(--mint); }
+#side header button.link:hover, #chat header button.link:hover { color: #fff; }
+#meName, #chatTitle { font-size: 18px; font-weight: 700; }
+
+.status {
+  display: inline-flex; align-items: center; gap: 6px; margin-left: 8px;
+  font: 700 10px var(--mono); letter-spacing: 1.2px; text-transform: uppercase;
+  padding: 3px 9px 3px 7px; border-radius: 20px; transition: background .3s, color .3s;
+}
+.status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.status.on { background: rgba(143, 217, 180, .2); color: var(--mint); }
+.status.on::before { animation: ping 1.8s ease-out infinite; }
+.status.off { background: rgba(120, 170, 235, .2); color: #a9cbf5; }
+.status.off::before { animation: breathe .9s ease-in-out infinite; }
+
+.toolbar { padding: 12px 16px; display: flex; flex-direction: column; gap: 4px; border-bottom: 1px solid var(--line); }
+.toolbar label { font: 700 10px var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: 2px; }
+.toolbar select { margin-top: 6px; font-size: 14px; }
+#rtt { font: 11px var(--mono); color: var(--green); }
+
+/* ---------- 7. chat list ---------- */
+#convList { list-style: none; margin: 0; padding: 8px 10px; flex: 1; overflow-y: auto; }
+#convList li {
+  position: relative; margin: 3px 0; padding: 10px 12px; border-radius: 14px; cursor: pointer;
+  display: flex; align-items: center; gap: 12px;
+  transition: background .2s, transform .2s var(--ease);
+}
+#convList li:hover { background: var(--cream-2); transform: translateX(2px); }
+#convList li.active { background: var(--green-soft); }
+#convList li.active::before {
+  content: ""; position: absolute; left: 0; top: 20%; bottom: 20%; width: 4px; border-radius: 4px; background: var(--green);
+}
+#convList .avatar {
+  --h: 180;                       /* set per person in ui.js: alternates navy / green / teal tones */
+  width: 44px; height: 44px; border-radius: 50%; flex: none; color: #fff;
+  display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 17px;
+  background: hsl(calc(150 + var(--h) / 4.5) calc(30% + var(--h) / 18 * 1%) calc(30% + var(--h) / 30 * 1%));
+  box-shadow: 0 0 0 3px var(--white), 0 0 0 4.5px var(--cream-3);
+}
+#convList .avatar.group { background: var(--green); }
+#convList .info { flex: 1; min-width: 0; }
+#convList .info > div:first-child { font-weight: 700; }
+#convList .preview { color: var(--muted); font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#convList .badge {
+  min-width: 22px; text-align: center; font: 700 11px var(--mono); color: #fff;
+  padding: 3px 7px; border-radius: 12px; background: var(--green);
+}
+#side footer {
+  padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  font-size: 14px; border-top: 1px solid var(--line);
+}
+
+/* ---------- 8. messages ---------- */
+#log { flex: 1; overflow-y: auto; padding: 16px 14px; display: flex; flex-direction: column; gap: 8px; }
+.bubble {
+  max-width: 78%; padding: 9px 13px 7px; border-radius: 18px 18px 18px 6px;   /* "tail" corner */
+  align-self: flex-start; word-wrap: break-word; overflow-wrap: anywhere; white-space: pre-wrap;
+  background: var(--white); border: 1px solid var(--line); box-shadow: 0 3px 10px rgba(31, 42, 68, .07);
+  transition: opacity .3s;
+}
+.bubble.mine {
+  align-self: flex-end; border-radius: 18px 18px 6px 18px; color: #fff;
+  background: linear-gradient(135deg, #34ad76, var(--green-dark)); border-color: transparent;
+  box-shadow: 0 5px 14px rgba(46, 158, 107, .28);
+}
+.bubble.enter { animation: pop .35s var(--ease) both; }            /* only brand-new messages */
+.bubble.mine.enter { animation-name: popMine; }
+.bubble.pending { opacity: .55; }
+.bubble.pending .time { animation: breathe 1.1s ease-in-out infinite; }
+.bubble .who { font: 700 11px var(--mono); letter-spacing: .5px; color: var(--green); margin-bottom: 2px; text-transform: uppercase; }
+.bubble .time { font: 10px var(--mono); color: var(--muted); text-align: right; margin-top: 4px; }
+.bubble.mine .time { color: #d7f3e5; }
+
+/* ---------- 9. message box ---------- */
+#sendForm {
+  display: flex; align-items: flex-end; gap: 10px; padding: 12px 14px;
+  background: rgba(255, 255, 255, .9); border-top: 1px solid var(--line);
+}
+#text {
+  flex: 1; resize: none; line-height: 1.35; padding: 11px 16px; max-height: 120px; outline: none;
+  border-radius: 22px; border: 1.5px solid var(--line); background: var(--cream);
+  transition: border-color .2s, box-shadow .2s;
+}
+#sendBtn { border-radius: 22px; padding: 11px 20px; }
+
+/* ---------- 10. group dialog ---------- */
+dialog { border: 0; padding: 0; border-radius: 22px; width: 90%; max-width: 350px; background: transparent; }
+dialog[open] { animation: zoomIn .3s var(--ease) both; }
+dialog::backdrop { background: rgba(31, 42, 68, .35); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+dialog .card { border-top: 5px solid var(--green); }
+dialog .card h2 { color: var(--navy); }
+#groupMembers { max-height: 220px; overflow-y: auto; }
+#groupMembers label { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 10px; transition: background .2s; }
+#groupMembers label:hover { background: var(--cream-2); }
+#groupMembers input { width: auto; accent-color: var(--green); }
+
+/* ---------- 11. live-comms pop-ups (js/toast.js) ---------- */
+#comms {
+  position: fixed; right: 12px; bottom: 84px; z-index: 50;       /* above the message box */
+  width: min(310px, calc(100vw - 24px)); display: flex; flex-direction: column; gap: 8px;
+  pointer-events: none;                                          /* never blocks a tap */
+}
+.ct {
+  --c: var(--navy);
+  position: relative; overflow: hidden; padding: 10px 12px 12px 15px; border-radius: 14px;
+  background: var(--white); border: 1px solid var(--line);
+  box-shadow: 0 12px 28px rgba(31, 42, 68, .16), inset 4px 0 0 var(--c);
+  animation: toastIn .4s var(--ease) both;
+}
+.ct-out { animation: toastOut .35s var(--ease) forwards; }
+.ct-tcp { --c: var(--navy); }
+.ct-ack { --c: var(--green); }
+.ct-msg { --c: #3b82c4; }
+.ct-sync { --c: var(--navy-2); }
+.ct-down { --c: var(--alert); }
+.ct-head { display: flex; align-items: center; gap: 8px; }
+.ct-tag { font: 700 9.5px var(--mono); letter-spacing: 1.2px; padding: 2px 6px; border-radius: 6px; color: #fff; background: var(--c); }
+.ct-title { font-size: 13.5px; font-weight: 700; color: var(--navy); }
+.ct-count { margin-left: auto; font: 700 11px var(--mono); color: var(--c); }
+.ct-detail { margin-top: 3px; font: 11px var(--mono); color: var(--muted); }
+.ct-steps { display: flex; align-items: center; gap: 4px; margin-top: 6px; flex-wrap: wrap; }
+.ct-steps:empty { display: none; }
+.ct-steps span {                  /* SYN -> SYN-ACK -> ACK -> 101, lighting up one by one */
+  font: 700 10px var(--mono); padding: 2px 6px; border-radius: 5px; color: var(--green-dark);
+  background: var(--green-soft); opacity: 0; animation: stepOn .3s var(--ease) forwards;
+}
+.ct-steps span + span::before { content: "→ "; color: var(--muted); }
+.ct-life { position: absolute; left: 0; bottom: 0; height: 2px; width: 100%; background: var(--c); transform-origin: left; animation: life 3.6s linear forwards; }
+
+/* ---------- 12. animations ---------- */
+@keyframes drift   { to { transform: translate(-3%, 2%) scale(1.05); } }
+@keyframes shimmer { to { background-position: -200% 0; } }
+@keyframes rise    { from { opacity: 0; transform: translateY(18px) scale(.98); } }
+@keyframes fadeUp  { from { opacity: 0; transform: translateY(8px); } }
+@keyframes pop     { from { opacity: 0; transform: translate(-10px, 8px) scale(.97); } }
+@keyframes popMine { from { opacity: 0; transform: translate(10px, 8px) scale(.97); } }
+@keyframes slideIn   { from { opacity: 0; transform: translateX(28px); } }
+@keyframes slideBack { from { opacity: 0; transform: translateX(-28px); } }
+@keyframes zoomIn  { from { opacity: 0; transform: scale(.95) translateY(8px); } }
+@keyframes toastIn  { from { opacity: 0; transform: translateX(40px) scale(.96); } }
+@keyframes toastOut { to { opacity: 0; transform: translateX(40px); } }
+@keyframes stepOn  { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@keyframes life    { to { transform: scaleX(0); } }
+@keyframes ping    { 0% { box-shadow: 0 0 0 0 rgba(143, 217, 180, .7); } 100% { box-shadow: 0 0 0 7px rgba(143, 217, 180, 0); } }
+@keyframes breathe { 50% { opacity: .35; } }
+
+/* People who turned on "reduce motion" on their phone get no animations. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .ct-steps span { opacity: 1; }
+}
+
+/* ---------- 13. wide screens: show both panes ---------- */
+@media (min-width: 720px) {
+  #side { width: 340px; flex: none; border-right: 1px solid var(--line); }
+  #chat, body.in-chat #chat { display: flex; flex: 1; animation: none; }
+  body.in-chat #side, body:not(.in-chat) #side { display: flex; animation: none; }
+  #backBtn { display: none; }
+  .bubble { max-width: 62%; }
+  #comms { right: 18px; bottom: 90px; }
+}

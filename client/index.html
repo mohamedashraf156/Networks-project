@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <title>WE CHAT · LAN Chat</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Screen 1: log in / register -->
+<section id="login">
+  <form id="loginForm" class="card">
+    <img src="img/guc-logo-clear.png" alt="German University in Cairo" class="login-logo">
+    <h1 class="brand">WE CHAT</h1>
+    <div class="tagline">Real-time chat over your local network</div>
+    <div class="brand-sub">LAN Chat</div>
+    <p class="muted">CSEN 503 real-time messaging</p>
+    <input id="user" placeholder="User name" autocomplete="username" autocapitalize="none" required>
+    <input id="pass" type="password" placeholder="Password" autocomplete="current-password" required>
+    <p id="loginError" class="error"></p>
+    <button type="submit">Log in</button>
+    <button type="button" id="registerBtn" class="secondary">Create account</button>
+  </form>
+</section>
+
+<!-- Screen 2: the chat app. On phones only one of the two panes is visible at a time. -->
+<section id="app" hidden>
+  <aside id="side">
+    <header>
+      <div>
+        <strong id="meName"></strong>
+        <span id="status" class="status off">offline</span>
+      </div>
+      <button id="logoutBtn" class="link">Log out</button>
+    </header>
+    <div class="toolbar">
+      <label>Protocol
+        <select id="proto">
+          <option value="ws">B: LCP over WebSocket</option>
+          <option value="http">A: JSON over HTTP</option>
+        </select>
+      </label>
+      <span id="rtt" class="muted" title="Time from Send to the server's acknowledgement"></span>
+    </div>
+    <ul id="convList"></ul>
+    <footer>
+      <button id="newGroupBtn" class="secondary">+ New group</button>
+      <a href="dashboard.html" target="_blank">Server metrics</a>
+    </footer>
+  </aside>
+
+  <main id="chat">
+    <header>
+      <button id="backBtn" class="link">&larr;</button>
+      <div>
+        <strong id="chatTitle">Pick a chat</strong>
+        <div id="chatSub" class="muted"></div>
+      </div>
+    </header>
+    <div id="log"></div>
+    <form id="sendForm">
+      <textarea id="text" rows="1" placeholder="Type a message" disabled></textarea>
+      <button type="submit" id="sendBtn" disabled>Send</button>
+    </form>
+  </main>
+</section>
+
+<!-- Group creation dialog -->
+<dialog id="groupDlg">
+  <form id="groupForm" method="dialog" class="card">
+    <h2>New group</h2>
+    <input id="groupName" placeholder="Group name (letters, digits, _)" required>
+    <div id="groupMembers"></div>
+    <p id="groupError" class="error"></p>
+    <button type="submit">Create</button>
+    <button type="button" id="groupCancel" class="secondary">Cancel</button>
+  </form>
+</dialog>
+
+<!-- Order matters: pop-ups and core first, then the two protocols, then the UI. -->
+<script src="js/toast.js"></script>
+<script src="js/core.js"></script>
+<script src="js/protocol-http.js"></script>
+<script src="js/protocol-lcp.js"></script>
+<script src="js/ui.js"></script>
+</body>
+</html>
