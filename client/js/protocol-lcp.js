@@ -15,10 +15,12 @@ const LCP_PING_MS = 4000, LCP_DEAD_MS = 10000;
 
 /** Builds one LCP line: each field is percent-encoded so '|' or a newline can never break the framing. */
 const lcp = (...fields) => fields.map(f => encodeURIComponent(f)).join('|');
-
+// Open a WebSocket to the server and handle everything it sends
 function lcpStart(gen) {
+  // Connect to the server's WebSocket port
   const ws = new WebSocket(`ws://${location.hostname}:${S.wsPort}/`);
   lcpSocket = ws;
+  // remember it so we can send and close later
   lcpLastHeard = Date.now();
   ws.onopen = () => {
     // The socket is open, so the TCP 3-way handshake and the WebSocket upgrade (HTTP 101) are done.
@@ -31,10 +33,14 @@ function lcpStart(gen) {
     lcpLastHeard = Date.now();
     const f = e.data.split('|').map(decodeURIComponent);
     switch (f[0]) {
+        // OK: login worked, so we are online and we resend anything unconfirmed.
       case 'OK':  setOnline(true); flushOutbox(true);
                   comms.show('sync', 'Session authenticated', `AUTH ok · syncing everything after seq #${S.lastSeq}`); break;
+        // a new or missed message
       case 'MSG': onMessage({ seq: +f[1], id: f[2], from: f[3], to: f[4], ts: +f[5], text: f[6] }); break;
+      // the server saved our message
       case 'ACK': onAck(f[1], f[2]); break;
+        // bad token: log out, otherwise our message was rejected
       case 'ERR': if (f[1] === 'auth') logout(); else onReject(f[2], f[3]); break;
       case 'PONG': break;                         // heartbeat answer: lcpLastHeard was updated above
     }
