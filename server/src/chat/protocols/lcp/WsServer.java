@@ -33,17 +33,23 @@ import java.util.concurrent.atomic.AtomicLong;
  * breaks, only that thread ends - the others are not affected.
  */
 public class WsServer {
+    // Fixed text from the WebSocket standard, used in the handshake reply.
     private static final String WS_GUID = "258EAFA5-E914-47DA-95CA-C5AB0DC85B11"; // fixed by RFC 6455
     private static final int MAX_FRAME = 1 << 20;        // refuse frames above 1 MB
     // Clients send PING every 4 s. If nothing at all arrives for 10 s, the phone is gone
     // (airplane mode, Wi-Fi lost) and we close its socket, so the metrics drop within ~10 s.
     private static final int IDLE_TIMEOUT_MS = 10_000;
-
+    // Shared data: users, groups and messages.
     private final ChatStore store;
+    // Counters shown on the dashboard.
     private final Metrics metrics;
+    // All logged-in clients right now (safe for many threads).
     private final Set<Connection> connections = ConcurrentHashMap.newKeySet();
+    // Gives each client its own thread.
     private final ExecutorService threads = Executors.newCachedThreadPool();
+    // Makes unique connection names: ws-1, ws-2, ...
     private final AtomicLong nextId = new AtomicLong(1);
+    // The listening TCP socket.
     private ServerSocket serverSocket;
 
     public WsServer(ChatStore store, Metrics metrics) {
@@ -55,10 +61,12 @@ public class WsServer {
                 if (store.canSee(c.user, m)) c.sendText(m.toLine());
         });
     }
-
+    
+// Opens the port and accepts clients in the background.
     public void start(int port) throws IOException {
         serverSocket = new ServerSocket(port);            // TCP listening socket
         threads.execute(() -> {
+            // Keep accepting clients until the server stops.
             while (!serverSocket.isClosed()) {
                 try {
                     Socket s = serverSocket.accept();     // blocks until a client connects
@@ -69,7 +77,7 @@ public class WsServer {
             }
         });
     }
-
+// Closes the port and disconnects every client.
     public void stop() throws IOException {
         serverSocket.close();
         for (Connection c : connections) c.close();
