@@ -4,17 +4,21 @@
  */
 
 // ---------------------------------------------------------------- login / register
+// Log in, or create the account first when "register" is true
 async function login(register) {
+  // Read the name and password from the form
   const user = $('user').value.trim(), pass = $('pass').value;
   $('loginError').textContent = '';
   try {
     if (register) {
+      // Create the account first, then log in with it
       const r = await api('/api/register', { user, pass });
       if (r.status !== 200) return $('loginError').textContent = r.data.error;
     }
     const r = await api('/api/login', { user, pass });
     if (r.status !== 200) return $('loginError').textContent = r.data.error;
     S.token = r.data.token; S.me = user;
+    // Save in the browser so a page refresh stays logged in
     localStorage.setItem('chat.token', S.token);
     localStorage.setItem('chat.user', S.me);
     startApp();
@@ -22,19 +26,20 @@ async function login(register) {
     $('loginError').textContent = 'Cannot reach the server';
   }
 }
-
+// Stop the connection, forget the token and reload the page
 function logout() {
   stopTransport();
   localStorage.removeItem('chat.token');
   location.reload();
 }
-
+// Show the chat screen and start everything.
 async function startApp() {
   $('login').hidden = true; $('app').hidden = false;
   $('meName').textContent = S.me;
   $('proto').value = S.proto;
   S.outbox = JSON.parse(localStorage.getItem('chat.outbox.' + S.me) || '[]');
   try { S.wsPort = (await (await fetch('/api/config')).json()).wsPort; } catch (e) { /* keep default */ }
+  // Load the list of users and groups.
   loadContacts();
   setInterval(loadContacts, 4000);                              // notice new users and groups
   setInterval(() => S.online && flushOutbox(false), 3000);      // retry anything still unconfirmed
@@ -45,6 +50,7 @@ async function startApp() {
 async function loadContacts() {
   try {
     const r = await fetch('/api/contacts?token=' + S.token);
+    // 401 = token no longer valid
     if (r.status === 401) return logout();
     const d = await r.json();
     S.users = d.users.filter(u => u !== S.me);
@@ -52,7 +58,7 @@ async function loadContacts() {
     render();
   } catch (e) { /* offline */ }
 }
-
+// Open the "new group" popup with one checkbox per user
 function openGroupDialog() {
   $('groupName').value = ''; $('groupError').textContent = '';
   const box = $('groupMembers'); box.innerHTML = '';
@@ -71,6 +77,7 @@ async function createGroup(e) {
   const r = await api('/api/group', { token: S.token, name: $('groupName').value.trim(), members: members.join(',') });
   if (r.status !== 200) return $('groupError').textContent = r.data.error;
   $('groupDlg').close();
+  // Refresh the list, then open the new group chat
   await loadContacts();
   openConv(r.data.name);
 }
