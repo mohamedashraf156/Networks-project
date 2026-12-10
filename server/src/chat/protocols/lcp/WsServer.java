@@ -228,11 +228,13 @@ public class WsServer {
                     sendText("PONG");
                     break;
                 case "AUTH": {                             // AUTH|token|lastSeq
+                    // Check the token. u is the user name, or null if invalid.
                     String u = f.length == 3 ? store.userOf(f[1]) : null;
                     if (u == null) {
                         sendText(TextProtocol.join("ERR", "auth", "", "Please log in again"));
                         return;
                     }
+                    // The last message number this client already has
                     long lastSeq = Long.parseLong(f[2]);
                     // Holding the store lock means no new message can slip in between
                     // "send the backlog" and "start receiving live messages".
@@ -240,20 +242,26 @@ public class WsServer {
                         user = u;
                         sendText(TextProtocol.join("OK", u));
                         for (Message m : store.after(u, lastSeq)) sendText(m.toLine());
+                        // From now on this client gets live messages
                         connections.add(this);
                     }
+                    // Show this client on the dashboard.
                     metrics.wsClients.put(id, u + " | WebSocket | " + socket.getRemoteSocketAddress());
                     break;
                 }
                 case "SEND": {                             // SEND|clientId|to|text
+                    // The client must be logged in and send exactly 4 fields
                     if (user == null || f.length != 4) {
                         sendText(TextProtocol.join("ERR", "auth", "", "Not authenticated"));
                         return;
                     }
                     try {
+                        // Save the message. A repeated clientId is ignored (no duplicates)
                         Message m = store.send(user, f[1], f[2], f[3], metrics, true);
+                        // Tell the sender the message was saved
                         sendText(TextProtocol.join("ACK", f[1], String.valueOf(m.seq()), String.valueOf(m.ts())));
                     } catch (IllegalArgumentException e) {
+                        // Bad request: send the reason back
                         sendText(TextProtocol.join("ERR", "send", f[1], e.getMessage()));
                     }
                     break;
@@ -265,8 +273,10 @@ public class WsServer {
 
         /** Safe to call more than once and from any thread. */
         void close() {
+            // Stop sending live messages to this client
             connections.remove(this);
             if (metrics.wsClients.remove(id) != null) metrics.wsClosed.incrementAndGet();
+            // Close the TCP connection
             try { socket.close(); } catch (IOException ignored) { }
         }
     }
