@@ -84,7 +84,7 @@ async function createGroup(e) {
 
 // ---------------------------------------------------------------- drawing the screen
 const timeOf = ts => new Date(ts).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-
+// Open a chat: clear its unread count and enable the message box.
 function openConv(name) {
   S.current = name; S.unread.delete(name);
   document.body.classList.add('in-chat');
@@ -102,9 +102,10 @@ function el(tag, cls, text) {
 /** A stable colour (0-359) for a name, so Mohamed is always the same colour on every phone. */
 const hueOf = name => [...name].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 360, 7);
 let drawnChat = null, drawn = new Set();       // which messages are already on screen
-
+// Redraws the contact list and the open chat
 function render() {
   // --- conversation list: groups first, then users ---
+  // Groups first, then users. Chats that already have messages are kept too.
   const names = [...S.groups.map(g => g.name), ...S.users];
   for (const c of S.convs.keys()) if (!names.includes(c)) names.push(c);
   const list = $('convList'); list.innerHTML = '';
@@ -120,6 +121,7 @@ function render() {
     info.append(el('div', '', name));
     info.append(el('div', 'preview', last ? (last.from === S.me ? 'You: ' : '') + last.text : 'No messages yet'));
     li.append(info);
+    // Badge with the number of unread messages.
     if (S.unread.get(name)) li.append(el('span', 'badge', S.unread.get(name)));
     li.onclick = () => openConv(name);
     list.append(li);
@@ -140,6 +142,7 @@ function render() {
     const b = el('div', 'bubble' + (mine ? ' mine' : '') + (pending ? ' pending' : ''));
     if (sameChat && !drawn.has(m.id)) b.classList.add('enter');
     drawn.add(m.id);
+    // In a group, show who sent the message
     if (group && !mine) b.append(el('div', 'who', m.from));
     // Shown left-to-right, exactly like it looked in the typing box. Arabic words still render
     // correctly; a right-to-left layout made mixed Arabic + English messages look reordered.
@@ -147,8 +150,11 @@ function render() {
     b.append(el('div', 'time', pending ? 'sending…' : timeOf(m.ts)));
     log.append(b);
   };
+  // First the confirmed messages...
   for (const m of S.convs.get(S.current) || []) addBubble(m, false);
+  // ...then the unconfirmed ones, shown as "sending"
   for (const o of S.outbox) if (o.to === S.current) addBubble({ id: o.id, from: S.me, text: o.text, ts: o.ts }, true);
+  // scroll down to the newest message
   log.scrollTop = log.scrollHeight;
 }
 
