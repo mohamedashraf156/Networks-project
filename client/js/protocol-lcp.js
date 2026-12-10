@@ -47,7 +47,7 @@ function lcpStart(gen) {
   };
   ws.onclose = () => {
     if (gen !== S.gen) return;
-    setOnline(false);
+    setOnline(false);// show that we are offline
     setTimeout(() => gen === S.gen && lcpStart(gen), 1000);    // automatic reconnect
   };
 }
