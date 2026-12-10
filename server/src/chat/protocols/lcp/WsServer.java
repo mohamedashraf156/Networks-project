@@ -86,8 +86,11 @@ public class WsServer {
 
     /** One connected client. */
     private class Connection {
+        // The TCP connection to this phone.
         private final Socket socket;
+        // Name shown on the dashboard.
         private final String id = "ws-" + nextId.getAndIncrement();
+        // Where we write data to this client
         private OutputStream out;
         private volatile String user;       // null until AUTH succeeds
 
@@ -101,9 +104,12 @@ public class WsServer {
                 socket.setSoTimeout(IDLE_TIMEOUT_MS);     // read() fails after 10 s of silence -> client dropped
                 DataInputStream in = new DataInputStream(socket.getInputStream());
                 out = socket.getOutputStream();
+                // Step 1: switch from HTTP to WebSocket.
                 if (!handshake(in)) return;
+                // Count this connection for the dashboard
                 metrics.wsOpened.incrementAndGet();
                 String line;
+                // Step 2: read one message at a time until the client leaves
                 while ((line = readMessage(in)) != null) handleLine(line);
             } catch (IOException e) {
                 // Socket closed or timed out: normal when a phone leaves. Fall through to cleanup.
@@ -123,6 +129,7 @@ public class WsServer {
                 if (head.length() > 8192) return false;
                 head.append((char) in.readUnsignedByte());
             }
+            // Find the Sec-WebSocket-Key sent by the browser
             String key = null;
             for (String h : head.toString().split("\r\n")) {
                 if (h.toLowerCase().startsWith("sec-websocket-key:")) key = h.substring(18).trim();
@@ -136,6 +143,7 @@ public class WsServer {
             } catch (Exception e) {
                 throw new IOException(e);
             }
+            // Reply "101 Switching Protocols": from now on we speak WebSocket
             out.write(("HTTP/1.1 101 Switching Protocols\r\nUpgrade: websocket\r\n"
                     + "Connection: Upgrade\r\nSec-WebSocket-Accept: " + accept + "\r\n\r\n")
                     .getBytes(StandardCharsets.US_ASCII));
@@ -157,14 +165,17 @@ public class WsServer {
                 int b1 = in.readUnsignedByte();
                 boolean fin = (b0 & 0x80) != 0;
                 int opcode = b0 & 0x0F;
+                // Payload size: up to 125 directly, 126 = next 2 bytes, 127 = next 8 bytes
                 long len = b1 & 0x7F;
                 if (len == 126) len = in.readUnsignedShort();
                 else if (len == 127) len = in.readLong();
                 if ((b1 & 0x80) == 0 || len < 0 || len > MAX_FRAME) return null; // browsers always mask
+                // Browser messages come with a 4-byte mask.
                 byte[] mask = new byte[4];
                 in.readFully(mask);
                 byte[] payload = new byte[(int) len];
                 in.readFully(payload);
+                // Unmask the data: XOR each byte with the mask.
                 for (int i = 0; i < payload.length; i++) payload[i] ^= mask[i % 4];
                 metrics.bytesIn.addAndGet(payload.length);
 
