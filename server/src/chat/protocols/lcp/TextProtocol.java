@@ -26,6 +26,7 @@ import java.nio.charset.StandardCharsets;
  *     PONG
  */
 public final class TextProtocol {
+    // Only static methods, so nobody should create an object of this class.
     private TextProtocol() {}
 
     /** Percent-encodes one field. Matches JavaScript's encodeURIComponent closely enough to round-trip. */
