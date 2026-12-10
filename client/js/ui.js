@@ -193,5 +193,5 @@ $('proto').onchange = e => {                      // switch protocol live, keepi
   localStorage.setItem('chat.proto', S.proto);
   startTransport();
 };
-
+// Already logged in (token saved)? Skip the login screen.
 if (S.token && S.me) startApp();
