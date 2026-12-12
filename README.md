@@ -16,9 +16,9 @@
 | Member | ID | Tutorial | Role | Files |
 |---|---|---|---|---|
 | **Mohamed** | 64-1136 | T-6 | Server core, reliability, registration & storage | `ChatStore.java` · `Message.java` · `Main.java` · `ChatServer.java` · `core.js` |
-| **Maryam** | 64-6808 | T-6 | Protocol A (JSON over HTTP), JSON helper, performance tests | `HttpApi.java` · `protocol-http.js` · `Json.java` · `LoadTest.java` · `Metrics.java` |
+| **Maryam** | 64-6808 | T-6 | Protocol A (JSON over HTTP), JSON helper, performance tests | `dashboard.html` ·`HttpApi.java` · `protocol-http.js` · `Json.java` ·  `Metrics.java` |
 | **Nada** | 64-1505 | T-33 | Protocol B (LCP over WebSocket), chat screen, group chat | `WsServer.java` · `TextProtocol.java` · `protocol-lcp.js` · `ui.js` |
-| **Mariam** | 64-17857 | T-33 | Design, live metrics dashboard, network pop-ups | `dashboard.html` · `index.html` · `style.css` · `toast.js` |
+| **Mariam** | 64-17857 | T-33 | Design, live metrics dashboard, network pop-ups |  `index.html` · `style.css` ·`LoadTest.java` · `toast.js` |
 ### Mohamed's files explained
 
 | File | What it does |

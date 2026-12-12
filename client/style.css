@@ -1,14 +1,12 @@
 /*
- * WE CHAT (LAN Chat) - "Cream, Navy & Green" theme.
  * Bright and friendly: cream backgrounds, navy for structure and text, green for action
  * and "it worked". The login shows an illustration of the project (img/bg-*.jpg).
  * Mobile-first: one pane on phones, two on laptops.
- *
- * Sections: 1 colours · 2 base · 3 background · 4 controls · 5 login · 6 app shell · 7 chat list
+ * Sections:  · 4 controls · 5 login · 6 app shell · 7 chat list
  *           8 messages · 9 message box · 10 group dialog · 11 live-comms pop-ups · 12 animations · 13 wide screens
  */
 
-/* ---------- 1. colours (change the theme here) ---------- */
+/*1. colours  */
 :root {
   --cream: #fbf8f0;               /* page background */
   --cream-2: #f3ecdc;             /* panels, hover */
@@ -20,15 +18,22 @@
   --green-dark: #23845a;
   --green-soft: #dcf2e6;          /* selected chat */
   --mint: #8fd9b4;
-  --muted: #7b7565;               /* secondary text */
-  --alert: #3b6fb6;               /* errors, connection lost (blue, no pink) */
+  --muted: #7b7565;               /* secondary text like chat subtitle */
+  --alert: #3b6fb6;               /* errors, connection lost or wrong password */
   --line: #e6dcc6;
   --shadow: 0 10px 28px rgba(31, 42, 68, .10), 0 2px 6px rgba(31, 42, 68, .06);
   --ease: cubic-bezier(.22, .8, .24, 1);
   --mono: "JetBrains Mono", "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
 }
 
-/* ---------- 2. base ---------- */
+
+
+
+
+
+
+
+/* 2. base, default rules for the whole screen*/
 * { box-sizing: border-box; }
 html, body { height: 100%; margin: 0; }
 body {
@@ -36,13 +41,27 @@ body {
   color: var(--navy); background: var(--cream);
   overflow: hidden; -webkit-font-smoothing: antialiased;
 }
-[hidden] { display: none !important; }
+[hidden] { display: none !important; }/* makes sure that page stays hidden till login*/
 .muted { color: var(--muted); font-size: 13px; }
 .error { color: var(--alert); font-size: 14px; min-height: 18px; margin: 4px 0; }
-::selection { background: var(--mint); }
+::selection { background: var(--mint); } /*color behind highlighted text*/
 * { scrollbar-width: thin; scrollbar-color: var(--cream-3) transparent; }
 
-/* ---------- 3. background behind the chat: soft green / navy light + dot grid ---------- */
+
+
+
+
+
+
+
+
+
+
+/*   ---------- 3. background behind the chat ----------
+   Decoration only, nothing in the chat depends on it.
+   ::before = soft green/navy glows that drift slowly
+   ::after  = a faint grid of dots on top of the glows
+   Both sit behind the app and ignore taps*/
 body::before {
   content: ""; position: fixed; inset: -20%; z-index: -2; pointer-events: none;
   background:
@@ -58,7 +77,16 @@ body::after {
   background-size: 26px 26px;
 }
 
-/* ---------- 4. controls ---------- */
+
+
+
+
+
+
+
+
+
+/* - 4. controls, styles the things you tap or type into. */
 input, select, button, textarea { font: inherit; color: inherit; }
 input, select {
   width: 100%; padding: 12px 14px; border-radius: 12px; outline: none;
@@ -90,6 +118,18 @@ button.link::after { display: none; }
 button.link:hover { background: none; color: var(--green-dark); box-shadow: none; }
 a { color: var(--green); text-decoration: none; font-weight: 700; }
 a:hover { color: var(--green-dark); }
+
+
+
+
+
+
+
+
+
+
+
+
 
 /* ---------- 5. login: the project illustration behind a cream card ---------- */
 #login {
@@ -128,6 +168,17 @@ a:hover { color: var(--green-dark); }
 }
 .brand-sub::before, .brand-sub::after { content: ""; width: 24px; height: 1.5px; background: var(--mint); }
 #login .muted { text-align: center; margin: -4px 0 4px; font: 10px var(--mono); letter-spacing: 2px; text-transform: uppercase; }
+
+
+
+
+
+
+
+
+
+
+
 
 /* ---------- 6. app shell ---------- */
 #app { height: 100%; display: flex; }
@@ -169,6 +220,17 @@ body:not(.in-chat) #side { animation: slideBack .35s var(--ease) both; }        
 .toolbar select { margin-top: 6px; font-size: 14px; }
 #rtt { font: 11px var(--mono); color: var(--green); }
 
+
+
+
+
+
+
+
+
+
+
+
 /* ---------- 7. chat list ---------- */
 #convList { list-style: none; margin: 0; padding: 8px 10px; flex: 1; overflow-y: auto; }
 #convList li {
@@ -201,6 +263,17 @@ body:not(.in-chat) #side { animation: slideBack .35s var(--ease) both; }        
   font-size: 14px; border-top: 1px solid var(--line);
 }
 
+
+
+
+
+
+
+
+
+
+
+
 /* ---------- 8. messages ---------- */
 #log { flex: 1; overflow-y: auto; padding: 16px 14px; display: flex; flex-direction: column; gap: 8px; }
 .bubble {
@@ -222,6 +295,20 @@ body:not(.in-chat) #side { animation: slideBack .35s var(--ease) both; }        
 .bubble .time { font: 10px var(--mono); color: var(--muted); text-align: right; margin-top: 4px; }
 .bubble.mine .time { color: #d7f3e5; }
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 /* ---------- 9. message box ---------- */
 #sendForm {
   display: flex; align-items: flex-end; gap: 10px; padding: 12px 14px;
@@ -234,6 +321,13 @@ body:not(.in-chat) #side { animation: slideBack .35s var(--ease) both; }        
 }
 #sendBtn { border-radius: 22px; padding: 11px 20px; }
 
+
+
+
+
+
+
+
 /* ---------- 10. group dialog ---------- */
 dialog { border: 0; padding: 0; border-radius: 22px; width: 90%; max-width: 350px; background: transparent; }
 dialog[open] { animation: zoomIn .3s var(--ease) both; }
@@ -244,6 +338,13 @@ dialog .card h2 { color: var(--navy); }
 #groupMembers label { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 10px; transition: background .2s; }
 #groupMembers label:hover { background: var(--cream-2); }
 #groupMembers input { width: auto; accent-color: var(--green); }
+
+
+
+
+
+
+
 
 /* ---------- 11. live-comms pop-ups (js/toast.js) ---------- */
 #comms {
@@ -278,6 +379,13 @@ dialog .card h2 { color: var(--navy); }
 .ct-steps span + span::before { content: "→ "; color: var(--muted); }
 .ct-life { position: absolute; left: 0; bottom: 0; height: 2px; width: 100%; background: var(--c); transform-origin: left; animation: life 3.6s linear forwards; }
 
+
+
+
+
+
+
+
 /* ---------- 12. animations ---------- */
 @keyframes drift   { to { transform: translate(-3%, 2%) scale(1.05); } }
 @keyframes shimmer { to { background-position: -200% 0; } }
@@ -300,6 +408,14 @@ dialog .card h2 { color: var(--navy); }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .ct-steps span { opacity: 1; }
 }
+
+
+
+
+
+
+
+
 
 /* ---------- 13. wide screens: show both panes ---------- */
 @media (min-width: 720px) {

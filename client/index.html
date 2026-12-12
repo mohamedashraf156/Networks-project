@@ -1,14 +1,20 @@
+
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
+  <meta charset="utf-8"><!-- for arabic and special characters -->
+  <!--without telling phone to take real screen width the page would look tiny on a phone. maximum-scale=1 stops zoom jumps when typing. -->
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
   <title>WE CHAT · LAN Chat</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<!-- Screen 1: log in / register -->
+
+
+
+<!-- screen 1: log in / register -->
 <section id="login">
   <form id="loginForm" class="card">
     <img src="img/guc-logo-clear.png" alt="German University in Cairo" class="login-logo">
@@ -16,23 +22,35 @@
     <div class="tagline">Real-time chat over your local network</div>
     <div class="brand-sub">LAN Chat</div>
     <p class="muted">CSEN 503 real-time messaging</p>
+    
     <input id="user" placeholder="User name" autocomplete="username" autocapitalize="none" required>
     <input id="pass" type="password" placeholder="Password" autocomplete="current-password" required>
     <p id="loginError" class="error"></p>
+
     <button type="submit">Log in</button>
     <button type="button" id="registerBtn" class="secondary">Create account</button>
   </form>
 </section>
 
-<!-- Screen 2: the chat app. On phones only one of the two panes is visible at a time. -->
-<section id="app" hidden>
+
+
+
+
+
+
+<!-- screen 2: the chat app. On phones only one of the two panes is visible at a time. -->
+<section id="app" hidden> <!-- hidden till login -->
+  
+  
   <aside id="side">
     <header>
       <div>
+        <!--userid, status starting offline updated by js and logout button-->
         <strong id="meName"></strong>
         <span id="status" class="status off">offline</span>
       </div>
       <button id="logoutBtn" class="link">Log out</button>
+    <!-- choosing which protocol lcp or json using the implemented dropdown-->
     </header>
     <div class="toolbar">
       <label>Protocol
@@ -41,14 +59,20 @@
           <option value="http">A: JSON over HTTP</option>
         </select>
       </label>
+      <!-- round trip time, how long it takes for a message to travel to the server and back -->
+       <!-- used here to compare which protocol is faster-->
       <span id="rtt" class="muted" title="Time from Send to the server's acknowledgement"></span>
     </div>
     <ul id="convList"></ul>
+    
     <footer>
       <button id="newGroupBtn" class="secondary">+ New group</button>
-      <a href="dashboard.html" target="_blank">Server metrics</a>
+      <a href="dashboard.html" target="_blank">Server metrics</a> <!--how many phones are connected and messages per second-->
     </footer>
   </aside>
+
+
+
 
   <main id="chat">
     <header>
@@ -60,11 +84,14 @@
     </header>
     <div id="log"></div>
     <form id="sendForm">
+      <!-- text area and send button start disabled till chat is selected-->
       <textarea id="text" rows="1" placeholder="Type a message" disabled></textarea>
       <button type="submit" id="sendBtn" disabled>Send</button>
     </form>
   </main>
 </section>
+
+
 
 <!-- Group creation dialog -->
 <dialog id="groupDlg">
