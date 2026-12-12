@@ -39,7 +39,9 @@
 | `server/src/chat/protocols/http/HttpApi.java` | Protocol A on the server: receives messages with `POST /api/send`, delivers them through long-polling `GET /api/poll` (held open up to 6 s), and also handles register, log-in, groups and the web page. |
 | `client/js/protocol-http.js` | Protocol A on the phone: keeps asking the server for "everything after my last message", sends messages with POST, and reconnects by itself after the network drops. |
 | `server/src/chat/util/Json.java` | A small JSON reader and writer that safely escapes quotes, backslashes and new lines, so the project needs no external library. |
-| `server/src/chat/perf/LoadTest.java` | Measures the three performance metrics in the report (latency of A vs B, group delivery to 2–50 members, and the cost of saving to disk) using scripted test clients. |
+| `server/src/chat/metrics/Metrics.java` | Counts connections, messages and bytes, works out the per-second rates, and tracks which phones are connected on which protocol. |
+| `client/dashboard.html` | The live metrics page on the laptop, which refreshes every second from the server's `/metrics`. |
+
 
 ### Nada's files explained
 
@@ -54,10 +56,9 @@
 
 | File | What it does |
 |---|---|
-| `server/src/chat/metrics/Metrics.java` | Counts connections, messages and bytes, works out the per-second rates, and tracks which phones are connected on which protocol. |
-| `client/dashboard.html` | The live metrics page on the laptop, which refreshes every second from the server's `/metrics`. |
 | `client/index.html` | The app's screens (log-in, chat list, chat, new-group dialog), including the multi-line message box. |
 | `client/style.css` | The look of the app: cream, navy and green colours, phone and laptop layouts, and the animations. |
+| `server/src/chat/perf/LoadTest.java` | Measures the three performance metrics in the report (latency of A vs B, group delivery to 2–50 members, and the cost of saving to disk) using scripted test clients. |
 | `client/js/toast.js` | The live network pop-ups in the corner: TCP handshake, delivered with round-trip time, message received, and connection lost. |
 | `client/img/` | The GUC logos and the illustration behind the log-in screen. |
 | `docs/REPORT.pdf` | The 3-page design report, with screenshots of every part. |
